@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú</title>
+  <meta name="theme-color" content="#0f0e17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+  <script src="data/darija.js"></script>
+  <script src="data/frances.js"></script>
+</head>
+<body>
+  <div class="page">
+    <button class="back-btn" onclick="location.href='index.html'">Inicio</button>
+
+    <div class="lang-header">
+      <div class="flag" id="flag"></div>
+      <h1 id="nombre"></h1>
+      <p id="subtitulo"></p>
+    </div>
+
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const idioma = params.get('idioma') || 'darija';
+    const DATA = idioma === 'darija' ? DARIJA : FRANCES;
+    const { meta, flashcards, test, dialogos } = DATA;
+
+    document.title = meta.nombre;
+    document.getElementById('flag').textContent = meta.flag;
+    document.getElementById('nombre').textContent = meta.nombre;
+    document.getElementById('subtitulo').textContent = meta.subtitulo;
+
+    const items = [
+      {
+        clase: 'flashcards',
+        icono: '🃏',
+        titulo: 'Flashcards',
+        desc: `${flashcards.length} tarjetas · los tres días juntos`,
+        pagina: 'flashcards.html',
+        vacio: flashcards.length === 0,
+      },
+      {
+        clase: 'test',
+        icono: '✅',
+        titulo: 'Test',
+        desc: `${test.length} preguntas de opción múltiple`,
+        pagina: 'test.html',
+        vacio: test.length === 0,
+      },
+      {
+        clase: 'dialogos',
+        icono: '💬',
+        titulo: 'Diálogos',
+        desc: `${dialogos.length} escenas para leer y repetir`,
+        pagina: 'dialogos.html',
+        vacio: dialogos.length === 0,
+      },
+    ];
+
+    const grid = document.getElementById('menu-grid');
+    items.forEach(item => {
+      const el = document.createElement('div');
+      el.className = `menu-card ${item.clase}${item.vacio ? ' disabled' : ''}`;
+      el.innerHTML = `
+        <div class="menu-icon">${item.icono}</div>
+        <div class="menu-info">
+          <h2>${item.titulo}</h2>
+          <p>${item.vacio ? 'Próximamente' : item.desc}</p>
+        </div>
+        <span class="menu-arrow">→</span>
+      `;
+      if (!item.vacio) {
+        el.onclick = () => location.href = `${item.pagina}?idioma=${idioma}`;
+        el.style.cursor = 'pointer';
+      } else {
+        el.style.opacity = '.45';
+        el.style.cursor = 'default';
+      }
+      grid.appendChild(el);
+    });
+  </script>
+</body>
+</html>

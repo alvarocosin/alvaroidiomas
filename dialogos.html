@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diálogos</title>
+  <meta name="theme-color" content="#0f0e17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+  <script src="data/darija.js"></script>
+  <script src="data/frances.js"></script>
+</head>
+<body>
+  <div class="page">
+    <button class="back-btn" id="back-btn">Menú</button>
+
+    <div class="game-header">
+      <h1>Diálogos</h1>
+      <p>Lee en voz alta. Primero el papel izquierdo, luego el derecho. Cambia de rol en cada vuelta.</p>
+    </div>
+
+    <div id="dialogos-cont"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const idioma = params.get('idioma') || 'darija';
+    const DATA = idioma === 'darija' ? DARIJA : FRANCES;
+
+    document.getElementById('back-btn').onclick = () => location.href = `menu.html?idioma=${idioma}`;
+    document.title = `Diálogos · ${DATA.meta.nombre}`;
+
+    const cont = document.getElementById('dialogos-cont');
+
+    DATA.dialogos.forEach(dialogo => {
+      const block = document.createElement('div');
+      block.className = 'dialog-block';
+
+      let html = `<div class="dialog-title">${dialogo.titulo}</div>`;
+
+      dialogo.lineas.forEach(linea => {
+        const isRight = linea.lado === 'der';
+        html += `
+          <div class="bubble ${isRight ? 'right' : ''}">
+            <div class="bubble-inner">
+              <div class="speaker">${linea.hablante}</div>
+              <div class="bubble-text">
+                <div class="b-darija">${linea.darija}</div>
+                <div class="b-phonetic">${linea.fonetica}</div>
+                <div class="b-translation">${linea.traduccion}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      if (dialogo.consejo) {
+        html += `<div class="dialog-tip"><strong>Consejo:</strong> ${dialogo.consejo}</div>`;
+      }
+
+      block.innerHTML = html;
+      cont.appendChild(block);
+    });
+  </script>
+</body>
+</html>

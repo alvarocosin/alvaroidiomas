@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards</title>
+  <meta name="theme-color" content="#0f0e17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+  <script src="data/darija.js"></script>
+  <script src="data/frances.js"></script>
+</head>
+<body>
+  <div class="page">
+    <button class="back-btn" id="back-btn">Menú</button>
+
+    <div class="game-header">
+      <h1>Flashcards</h1>
+      <p id="subtitulo"></p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="card-scene" id="card-scene" onclick="flipCard()">
+      <div class="card-3d" id="card-3d">
+        <div class="card-face card-front">
+          <div class="card-question" id="q-text"></div>
+          <div class="card-context" id="q-ctx"></div>
+          <div class="card-hint">toca para ver la respuesta</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-answer" id="a-resp"></div>
+          <div class="card-phonetic" id="a-fon"></div>
+          <div class="card-translation" id="a-trad"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-controls">
+      <button class="btn" id="btn-prev" onclick="move(-1)">← Anterior</button>
+      <span class="card-counter" id="counter"></span>
+      <button class="btn" id="btn-next" onclick="move(1)">Siguiente →</button>
+    </div>
+
+    <div class="shuffle-hint">
+      <button class="btn btn-accent" onclick="shuffle()" style="font-size:13px">Barajar tarjetas</button>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const idioma = params.get('idioma') || 'darija';
+    const DATA = idioma === 'darija' ? DARIJA : FRANCES;
+
+    document.getElementById('back-btn').onclick = () => location.href = `menu.html?idioma=${idioma}`;
+    document.getElementById('subtitulo').textContent = DATA.meta.subtitulo;
+
+    let cards = [...DATA.flashcards];
+    let idx = 0;
+    let flipped = false;
+
+    function render() {
+      const c = cards[idx];
+      document.getElementById('q-text').textContent = c.pregunta;
+      document.getElementById('q-ctx').textContent = c.contexto;
+      document.getElementById('a-resp').textContent = c.respuesta;
+      document.getElementById('a-fon').textContent = c.fonetica;
+      document.getElementById('a-trad').textContent = c.traduccion;
+      document.getElementById('counter').textContent = `${idx + 1} / ${cards.length}`;
+      document.getElementById('progress').style.width = `${((idx + 1) / cards.length) * 100}%`;
+      document.getElementById('btn-prev').disabled = idx === 0;
+      document.getElementById('btn-next').disabled = idx === cards.length - 1;
+      // reset flip
+      flipped = false;
+      document.getElementById('card-scene').classList.remove('flipped');
+    }
+
+    function flipCard() {
+      flipped = !flipped;
+      document.getElementById('card-scene').classList.toggle('flipped', flipped);
+    }
+
+    function move(dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= cards.length) return;
+      idx = next;
+      render();
+    }
+
+    function shuffle() {
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      idx = 0;
+      render();
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') move(1);
+      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === ' ') { e.preventDefault(); flipCard(); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
