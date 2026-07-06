@@ -1,7 +1,7 @@
 const DARIJA = {
   meta: {
     nombre: "Darija",
-    subtitulo: "Árabe marroquí · Días 1–3",
+    subtitulo: "Árabe marroquí · Básico",
     flag: "🇲🇦",
     color: "darija",
   },
