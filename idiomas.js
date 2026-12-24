@@ -10,7 +10,7 @@ const idiomas = {
   },
   patues: {
     nombre: 'Patués', flag: '🏔️', color: '#6ee7b7',
-    subtitulo: 'Benasque', estado: 'Work in progress',
+    subtitulo: 'Benasque · Básico',
   },
 };
 
