@@ -7,12 +7,6 @@
   --border: rgba(255,255,255,0.08);
   --text: #fffffe;
   --muted: rgba(255,255,255,0.45);
-  --darija-color: #e8a87c;
-  --darija-dim: rgba(232,168,124,0.12);
-  --darija-border: rgba(232,168,124,0.3);
-  --frances-color: #7eb8f7;
-  --frances-dim: rgba(126,184,247,0.12);
-  --frances-border: rgba(126,184,247,0.3);
   --accent: #a78bfa;
   --accent-dim: rgba(167,139,250,0.12);
   --success: #6ee7b7;
@@ -105,9 +99,12 @@ a { color: inherit; text-decoration: none; }
   transition: transform .18s, border-color .18s, background .18s;
   text-align: left;
 }
-.lang-card:hover { transform: translateY(-3px); }
-.lang-card.darija:hover { border-color: var(--darija-border); background: var(--darija-dim); }
-.lang-card.frances:hover { border-color: var(--frances-border); background: var(--frances-dim); }
+.lang-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--lang-color) 30%, transparent);
+  background: color-mix(in srgb, var(--lang-color) 12%, transparent);
+}
+.lang-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .lang-flag {
   font-size: 2.2rem;
@@ -115,13 +112,12 @@ a { color: inherit; text-decoration: none; }
   line-height: 1;
 }
 .lang-name {
+  color: var(--lang-color);
   font-family: 'Syne', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   margin-bottom: .25rem;
 }
-.lang-card.darija .lang-name { color: var(--darija-color); }
-.lang-card.frances .lang-name { color: var(--frances-color); }
 .lang-sub {
   font-size: 13px;
   color: var(--muted);
@@ -344,7 +340,7 @@ a { color: inherit; text-decoration: none; }
   background: rgba(167,139,250,0.1);
   border-color: rgba(167,139,250,0.25);
 }
-.b-darija { font-weight: 500; color: var(--text); }
+.b-texto { font-weight: 500; color: var(--text); }
 .b-phonetic { font-size: 12px; color: var(--muted); font-style: italic; }
 .b-translation { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
 

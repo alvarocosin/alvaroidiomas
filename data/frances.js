@@ -1,10 +1,4 @@
-const FRANCES = {
-  meta: {
-    nombre: "Francés",
-    subtitulo: "Français · Próximamente",
-    flag: "🇫🇷",
-    color: "frances",
-  },
+const DATA = {
   flashcards: [],
   test: [],
   dialogos: []

@@ -1,11 +1,4 @@
-const DARIJA = {
-  meta: {
-    nombre: "Darija",
-    subtitulo: "Árabe marroquí · Básico",
-    flag: "🇲🇦",
-    color: "darija",
-  },
-
+const DATA = {
   flashcards: [
     // Día 1 – Saludos y presentación
     { pregunta: "¿Cómo se dice 'hola' (saludo formal islámico)?", contexto: "La más importante de todas", respuesta: "As-salamu alaykum", fonetica: "(as-sálamu aláikum)", traduccion: "La paz sea contigo" },
@@ -74,55 +67,55 @@ const DARIJA = {
     {
       titulo: "Escena 1 — Primer encuentro en la calle",
       lineas: [
-        { lado: "izq", hablante: "Tú", darija: "As-salamu alaykum!", fonetica: "(as-sálamu aláikum)", traduccion: "¡Hola!" },
-        { lado: "der", hablante: "Local", darija: "Wa alaykum as-salam! Labas?", fonetica: "(wa aláikum as-salám! lábas?)", traduccion: "¡Y contigo la paz! ¿Qué tal?" },
-        { lado: "izq", hablante: "Tú", darija: "Labas, hamdullah. Smiti [tu nombre].", fonetica: "(lábas, hamDullah. smíti...)", traduccion: "Bien, gracias a Dios. Me llamo..." },
-        { lado: "der", hablante: "Local", darija: "Mrhba bik! Ana smiti Youssef.", fonetica: "(merHba bik! ana smíti Yussef)", traduccion: "¡Bienvenido! Yo me llamo Youssef." },
-        { lado: "izq", hablante: "Tú", darija: "Mezyan! Mnin nta?", fonetica: "(mezián! mnin nta?)", traduccion: "¡Genial! ¿De dónde eres?" },
-        { lado: "der", hablante: "Local", darija: "Ana men Marrakech. Waxxa?", fonetica: "(ana men Marrakech. uáxa?)", traduccion: "Soy de Marrakech. ¿Ok?" },
+        { lado: "izq", hablante: "Tú", texto: "As-salamu alaykum!", fonetica: "(as-sálamu aláikum)", traduccion: "¡Hola!" },
+        { lado: "der", hablante: "Local", texto: "Wa alaykum as-salam! Labas?", fonetica: "(wa aláikum as-salám! lábas?)", traduccion: "¡Y contigo la paz! ¿Qué tal?" },
+        { lado: "izq", hablante: "Tú", texto: "Labas, hamdullah. Smiti [tu nombre].", fonetica: "(lábas, hamDullah. smíti...)", traduccion: "Bien, gracias a Dios. Me llamo..." },
+        { lado: "der", hablante: "Local", texto: "Mrhba bik! Ana smiti Youssef.", fonetica: "(merHba bik! ana smíti Yussef)", traduccion: "¡Bienvenido! Yo me llamo Youssef." },
+        { lado: "izq", hablante: "Tú", texto: "Mezyan! Mnin nta?", fonetica: "(mezián! mnin nta?)", traduccion: "¡Genial! ¿De dónde eres?" },
+        { lado: "der", hablante: "Local", texto: "Ana men Marrakech. Waxxa?", fonetica: "(ana men Marrakech. uáxa?)", traduccion: "Soy de Marrakech. ¿Ok?" },
       ],
       consejo: "Este intercambio puede durar 2 minutos con solo estas frases. Los marroquíes aprecian que digas su nombre despacio y con atención."
     },
     {
       titulo: "Escena 2 — Entrando a una tienda",
       lineas: [
-        { lado: "izq", hablante: "Tú", darija: "As-salamu alaykum!", fonetica: "(as-sálamu aláikum)", traduccion: "¡Hola!" },
-        { lado: "der", hablante: "Tendero", darija: "Wa alaykum as-salam, mrhba!", fonetica: "(wa aláikum as-salám, merHba!)", traduccion: "¡Y contigo la paz, bienvenido!" },
-        { lado: "izq", hablante: "Tú", darija: "Shukran bzaf.", fonetica: "(shúkran bzaf)", traduccion: "Muchas gracias." },
-        { lado: "der", hablante: "Tendero", darija: "Bla jemil!", fonetica: "(bla jemil!)", traduccion: "¡De nada!" },
-        { lado: "izq", hablante: "Tú", darija: "Bslama!", fonetica: "(beslama!)", traduccion: "¡Adiós!" },
-        { lado: "der", hablante: "Tendero", darija: "Allah ysalmek!", fonetica: "(Allah isálmek!)", traduccion: "¡Que Dios te guarde!" },
+        { lado: "izq", hablante: "Tú", texto: "As-salamu alaykum!", fonetica: "(as-sálamu aláikum)", traduccion: "¡Hola!" },
+        { lado: "der", hablante: "Tendero", texto: "Wa alaykum as-salam, mrhba!", fonetica: "(wa aláikum as-salám, merHba!)", traduccion: "¡Y contigo la paz, bienvenido!" },
+        { lado: "izq", hablante: "Tú", texto: "Shukran bzaf.", fonetica: "(shúkran bzaf)", traduccion: "Muchas gracias." },
+        { lado: "der", hablante: "Tendero", texto: "Bla jemil!", fonetica: "(bla jemil!)", traduccion: "¡De nada!" },
+        { lado: "izq", hablante: "Tú", texto: "Bslama!", fonetica: "(beslama!)", traduccion: "¡Adiós!" },
+        { lado: "der", hablante: "Tendero", texto: "Allah ysalmek!", fonetica: "(Allah isálmek!)", traduccion: "¡Que Dios te guarde!" },
       ],
       consejo: "Aunque no compres nada, despedirse con 'bslama' es lo correcto. La respuesta 'Allah ysalmek' te hace sonar muy natural."
     },
     {
       titulo: "Escena 3 — No entender algo",
       lineas: [
-        { lado: "der", hablante: "Local", darija: "Labas? Kifash nta?", fonetica: "(lábas? kifásh nta?)", traduccion: "¿Qué tal? ¿Cómo estás?" },
-        { lado: "izq", hablante: "Tú", darija: "Smeh liya, ma fhemtsh.", fonetica: "(sméh liya, ma fhémtsh)", traduccion: "Perdona, no entiendo." },
-        { lado: "der", hablante: "Local", darija: "Labas? — mezyan?", fonetica: "(lábas? mezián?)", traduccion: "¿Bien? ¿estás bien?" },
-        { lado: "izq", hablante: "Tú", darija: "Ah! Labas, hamdullah!", fonetica: "(ah! lábas, hamDullah!)", traduccion: "¡Ah! ¡Bien, gracias a Dios!" },
+        { lado: "der", hablante: "Local", texto: "Labas? Kifash nta?", fonetica: "(lábas? kifásh nta?)", traduccion: "¿Qué tal? ¿Cómo estás?" },
+        { lado: "izq", hablante: "Tú", texto: "Smeh liya, ma fhemtsh.", fonetica: "(sméh liya, ma fhémtsh)", traduccion: "Perdona, no entiendo." },
+        { lado: "der", hablante: "Local", texto: "Labas? — mezyan?", fonetica: "(lábas? mezián?)", traduccion: "¿Bien? ¿estás bien?" },
+        { lado: "izq", hablante: "Tú", texto: "Ah! Labas, hamdullah!", fonetica: "(ah! lábas, hamDullah!)", traduccion: "¡Ah! ¡Bien, gracias a Dios!" },
       ],
       consejo: "'Ma fhemtsh' con una sonrisa lo resuelve todo. Casi siempre la gente reformula o cambia al francés para ayudarte."
     },
     {
       titulo: "Escena 4 — Preguntar el precio en el zoco",
       lineas: [
-        { lado: "izq", hablante: "Tú", darija: "As-salamu alaykum! Shhal hadi?", fonetica: "(as-sálamu aláikum! shhál hadi?)", traduccion: "¡Hola! ¿Cuánto cuesta esto?" },
-        { lado: "der", hablante: "Vendedor", darija: "Mia w khmsin dirhum.", fonetica: "(mia w jmsín dirhum)", traduccion: "Ciento cincuenta dírhams." },
-        { lado: "izq", hablante: "Tú", darija: "Ghali bzaf! Stta w sttín?", fonetica: "(ghali bzaf! stta w sttín?)", traduccion: "¡Muy caro! ¿Sesenta y seis?" },
-        { lado: "der", hablante: "Vendedor", darija: "La la... mia wahed.", fonetica: "(la la... mia uáhed)", traduccion: "No no... ciento uno." },
-        { lado: "izq", hablante: "Tú", darija: "Waxxa, tmanya w sttín afak.", fonetica: "(uáxa, tmanya w sttín afak)", traduccion: "Vale, sesenta y ocho, por favor." },
-        { lado: "der", hablante: "Vendedor", darija: "Wakha! Shukran.", fonetica: "(uáxa! shúkran)", traduccion: "¡Ok! Gracias." },
+        { lado: "izq", hablante: "Tú", texto: "As-salamu alaykum! Shhal hadi?", fonetica: "(as-sálamu aláikum! shhál hadi?)", traduccion: "¡Hola! ¿Cuánto cuesta esto?" },
+        { lado: "der", hablante: "Vendedor", texto: "Mia w khmsin dirhum.", fonetica: "(mia w jmsín dirhum)", traduccion: "Ciento cincuenta dírhams." },
+        { lado: "izq", hablante: "Tú", texto: "Ghali bzaf! Stta w sttín?", fonetica: "(ghali bzaf! stta w sttín?)", traduccion: "¡Muy caro! ¿Sesenta y seis?" },
+        { lado: "der", hablante: "Vendedor", texto: "La la... mia wahed.", fonetica: "(la la... mia uáhed)", traduccion: "No no... ciento uno." },
+        { lado: "izq", hablante: "Tú", texto: "Waxxa, tmanya w sttín afak.", fonetica: "(uáxa, tmanya w sttín afak)", traduccion: "Vale, sesenta y ocho, por favor." },
+        { lado: "der", hablante: "Vendedor", texto: "Wakha! Shukran.", fonetica: "(uáxa! shúkran)", traduccion: "¡Ok! Gracias." },
       ],
       consejo: "El regateo es un ritual. La primera cifra es siempre alta — contraoferta con la mitad y negocia desde ahí. Sonríe siempre."
     },
     {
       titulo: "Escena 5 — Despedirse del riad",
       lineas: [
-        { lado: "izq", hablante: "Tú", darija: "Bslama! Shukran bzaf 3la kull haja.", fonetica: "(beslama! shúkran bzaf 3la kull haja)", traduccion: "¡Adiós! Gracias por todo." },
-        { lado: "der", hablante: "Anfitrión", darija: "Allah ysalmek! Tbark Allah 3lik.", fonetica: "(Allah isálmek! tbárk Allah 3lik)", traduccion: "¡Que Dios te guarde! Que Dios te bendiga." },
-        { lado: "izq", hablante: "Tú", darija: "Nshufek mn baad, inshallah.", fonetica: "(nshúfek mn báad, inshAllah)", traduccion: "Hasta luego, si Dios quiere." },
+        { lado: "izq", hablante: "Tú", texto: "Bslama! Shukran bzaf 3la kull haja.", fonetica: "(beslama! shúkran bzaf 3la kull haja)", traduccion: "¡Adiós! Gracias por todo." },
+        { lado: "der", hablante: "Anfitrión", texto: "Allah ysalmek! Tbark Allah 3lik.", fonetica: "(Allah isálmek! tbárk Allah 3lik)", traduccion: "¡Que Dios te guarde! Que Dios te bendiga." },
+        { lado: "izq", hablante: "Tú", texto: "Nshufek mn baad, inshallah.", fonetica: "(nshúfek mn báad, inshAllah)", traduccion: "Hasta luego, si Dios quiere." },
       ],
       consejo: "Añadir 'inshallah' a 'nshufek mn baad' es un toque muy local. Indica que respetas que el futuro es incierto."
     },

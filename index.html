@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Idiomas">
   <link rel="stylesheet" href="style.css">
+  <script src="idiomas.js"></script>
 </head>
 <body>
   <div class="page">
@@ -17,18 +18,23 @@
       <p>Elige el idioma que quieres practicar hoy.</p>
     </div>
 
-    <div class="lang-grid">
-      <div class="lang-card darija" onclick="location.href='menu.html?idioma=darija'">
-        <div class="lang-flag">🇲🇦</div>
-        <div class="lang-name">Darija</div>
-        <div class="lang-sub">Árabe marroquí · Básico</div>
-      </div>
-      <div class="lang-card frances" onclick="location.href='menu.html?idioma=frances'">
-        <div class="lang-flag">🇫🇷</div>
-        <div class="lang-name">Francés</div>
-        <div class="lang-sub">Próximamente</div>
-      </div>
-    </div>
+    <div class="lang-grid" id="idiomas"></div>
   </div>
+  <script>
+    const grid = document.getElementById('idiomas');
+    for (const [id, info] of Object.entries(idiomas)) {
+      const enlace = document.createElement('a');
+      enlace.className = 'lang-card';
+      enlace.href = `menu.html?idioma=${id}`;
+      enlace.style.setProperty('--lang-color', info.color);
+      enlace.innerHTML = `
+        <div class="lang-flag">${info.flag}</div>
+        <div>
+          <div class="lang-name">${info.nombre}</div>
+          <div class="lang-sub">${descripcion(info)}</div>
+        </div>`;
+      grid.appendChild(enlace);
+    }
+  </script>
 </body>
 </html>

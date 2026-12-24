@@ -7,8 +7,7 @@
   <meta name="theme-color" content="#0f0e17">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="stylesheet" href="style.css">
-  <script src="data/darija.js"></script>
-  <script src="data/frances.js"></script>
+  <script src="idiomas.js"></script>
 </head>
 <body>
   <div class="page">
@@ -36,13 +35,9 @@
   </div>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const idioma = params.get('idioma') || 'darija';
-    const DATA = idioma === 'darija' ? DARIJA : FRANCES;
-
     document.getElementById('back-btn').onclick = () => location.href = `menu.html?idioma=${idioma}`;
     document.getElementById('btn-menu').onclick = () => location.href = `menu.html?idioma=${idioma}`;
-    document.getElementById('subtitulo').textContent = DATA.meta.subtitulo;
+    document.getElementById('subtitulo').textContent = descripcion(meta);
 
     let preguntas = [];
     let respuestas = {};
@@ -124,7 +119,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    iniciar();
+    cargarIdioma(iniciar, 'test');
   </script>
 </body>
 </html>
