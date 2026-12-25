@@ -391,3 +391,41 @@ a { color: inherit; text-decoration: none; }
   .bubble-inner { max-width: 90%; }
   .bubble-text { font-size: 13px; }
 }
+
+/* Lecciones y repaso */
+.lesson {
+  display: grid;
+  width: 100%;
+  gap: 5px;
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.lesson:hover { border-color: var(--accent); background: var(--surface2); }
+.lesson strong { font: 600 18px 'Syne', sans-serif; }
+.lesson-label { color: var(--accent); font-size: 12px; }
+#lessons p, .stats, #stats, #storage-warning { font-size: 13px; color: #b6b2c7; }
+.stats, #stats:not([hidden]) { display: flex; gap: 3px 16px; flex-wrap: wrap; }
+#stats, #storage-warning { margin-bottom: 12px; }
+#ratings:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+#ratings button { padding: 10px 4px; }
+#ratings small { display: block; margin-top: 5px; }
+#ratings .selected { border-color: currentColor; }
+.wrong { color: var(--danger); }
+.good { color: #93c5fd; }
+.learned { color: var(--success); }
+@media (max-width: 460px) {
+  .stats, #stats:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; }
+  .card-controls .btn { padding-inline: 8px; }
+}

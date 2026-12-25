@@ -36,7 +36,7 @@
           clase: 'flashcards',
           icono: '🃏',
           titulo: 'Flashcards',
-          desc: `${flashcards.length} tarjetas`,
+          desc: `${flashcards.length} tarjetas` + (DATA.lecciones ? ` · ${DATA.lecciones.length} lecciones` : ""),
           pagina: 'flashcards.html',
           vacio: flashcards.length === 0,
         },

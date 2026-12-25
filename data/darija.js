@@ -1,6 +1,17 @@
 const DATA = {
+  // Vocabulario y situaciones de referencia para las tarjetas nuevas:
+  // https://darijaschool.com/en/moroccan-darija-vocabulary-100-words-for-everyday-life/
+  // https://darijaschool.com/en/vocabulary-for-traveling-in-morocco/
+  lecciones: [
+    'Saludos y cortesía',
+    'Números y tiempo',
+    'Personas y vida cotidiana',
+    'En el zoco y el café',
+    'Orientarse y pedir ayuda',
+  ],
+  tarjetasPorLeccion: 20,
   flashcards: [
-    // Día 1 – Saludos y presentación
+    // Lección 1 – Saludos y cortesía
     { pregunta: "¿Cómo se dice 'hola' (saludo formal islámico)?", contexto: "La más importante de todas", respuesta: "As-salamu alaykum", fonetica: "(as-sálamu aláikum)", traduccion: "La paz sea contigo" },
     { pregunta: "¿Cómo se responde a 'as-salamu alaykum'?", contexto: "Respuesta obligatoria", respuesta: "Wa alaykum as-salam", fonetica: "(wa aláikum as-salám)", traduccion: "Y contigo la paz" },
     { pregunta: "¿Cómo se dice '¿qué tal?' o '¿estás bien?'", contexto: "Saludo informal muy frecuente", respuesta: "Labas?", fonetica: "(lábas)", traduccion: "¿Qué tal? / ¿Estás bien?" },
@@ -12,7 +23,6 @@ const DATA = {
     { pregunta: "¿Cómo dices 'soy de España'?", contexto: "Respuesta de origen", respuesta: "Ana men Isbaniya", fonetica: "(ana men isbaniia)", traduccion: "Soy de España" },
     { pregunta: "¿Cómo se dice 'bienvenido/a'?", contexto: "Para recibir a alguien", respuesta: "Mrhba bik", fonetica: "(merHba bik)", traduccion: "Bienvenido/a" },
 
-    // Día 2 – Cortesía y despedidas
     { pregunta: "¿Cómo se dice 'por favor'?", contexto: "Para acompañar cualquier petición", respuesta: "Afak", fonetica: "(afák)", traduccion: "Por favor" },
     { pregunta: "¿Cómo se dice 'gracias'?", contexto: "La más básica de cortesía", respuesta: "Shukran", fonetica: "(shúkran)", traduccion: "Gracias" },
     { pregunta: "¿Cómo se dice 'muchas gracias'?", contexto: "Con más énfasis", respuesta: "Shukran bzaf", fonetica: "(shúkran bzaf)", traduccion: "Muchas gracias" },
@@ -24,7 +34,7 @@ const DATA = {
     { pregunta: "¿Cómo se dice 'repite, por favor'?", contexto: "Para pedir que repitan", respuesta: "Aawd men fadlek", fonetica: "(áaud men fadlek)", traduccion: "Repite por favor" },
     { pregunta: "¿Cómo se dice 'hasta luego'?", contexto: "Más informal que bslama", respuesta: "Nshufek mn baad", fonetica: "(nshúfek mn báad)", traduccion: "Hasta luego" },
 
-    // Día 3 – Números y tiempo
+    // Lección 2 – Números y tiempo
     { pregunta: "¿Cómo se dice '1, 2, 3'?", contexto: "Los tres primeros números", respuesta: "Wahed, jooj, tlata", fonetica: "(uáhed, jooj, tlata)", traduccion: "1, 2, 3" },
     { pregunta: "¿Cómo se dice '4, 5, 6'?", contexto: "Del cuatro al seis", respuesta: "Rbaa, khmsa, stta", fonetica: "(rbáa, jmsa, stta)", traduccion: "4, 5, 6" },
     { pregunta: "¿Cómo se dice '7, 8, 9'?", contexto: "Del siete al nueve", respuesta: "Sbaa, tmnya, tsaood", fonetica: "(sbáa, tmnya, tsáud)", traduccion: "7, 8, 9" },
@@ -35,6 +45,82 @@ const DATA = {
     { pregunta: "¿Cómo se dice 'mañana'?", contexto: "Referencia temporal básica", respuesta: "Ghadda", fonetica: "(gháda)", traduccion: "Mañana" },
     { pregunta: "¿Cómo se dice 'ahora' o 'enseguida'?", contexto: "Muy usada en taxis y mercados", respuesta: "Daba", fonetica: "(dába)", traduccion: "Ahora / Enseguida" },
     { pregunta: "¿Cómo se pregunta '¿cuánto cuesta esto?'", contexto: "La frase más útil del zoco", respuesta: "Shhal hadi?", fonetica: "(shhál hadi)", traduccion: "¿Cuánto cuesta?" },
+    { pregunta: "¿Cómo se dice 'ayer'?", contexto: "El día anterior a hoy", respuesta: "Lbareh", fonetica: "(lbáreH)", traduccion: "Ayer" },
+    { pregunta: "¿Cómo se dice 'después'?", contexto: "Para dejar algo para más tarde", respuesta: "Mn baad", fonetica: "(men báad)", traduccion: "Después" },
+    { pregunta: "¿Cómo se dice 'la mañana'?", contexto: "La primera parte del día", respuesta: "Sbah", fonetica: "(sbáH)", traduccion: "La mañana" },
+    { pregunta: "¿Cómo se dice 'la tarde'?", contexto: "La parte del día que sigue al mediodía", respuesta: "Lashiya", fonetica: "(lashía)", traduccion: "La tarde" },
+    { pregunta: "¿Cómo se dice 'noche'?", contexto: "Una estancia en un hotel", respuesta: "Lila", fonetica: "(líla)", traduccion: "Noche" },
+    { pregunta: "¿Cómo se dice 'hora'?", contexto: "Una unidad de tiempo", respuesta: "Saa", fonetica: "(sáa)", traduccion: "Hora" },
+    { pregunta: "¿Cómo se dice 'minuto'?", contexto: "Una espera breve", respuesta: "Dqiqa", fonetica: "(dkíka)", traduccion: "Minuto" },
+    { pregunta: "¿Cómo se dice 'veinte'?", contexto: "Dos decenas", respuesta: "Ashrin", fonetica: "(ashrín)", traduccion: "Veinte" },
+    { pregunta: "¿Cómo se dice 'cincuenta'?", contexto: "La mitad de cien", respuesta: "Khmsin", fonetica: "(jmsín)", traduccion: "Cincuenta" },
+    { pregunta: "¿Cómo se dice '¿Qué hora es?'?", contexto: "Para consultar la hora en la calle", respuesta: "Shhal f ssaa?", fonetica: "(shHál f ssáa)", traduccion: "¿Qué hora es?" },
+
+    // Lección 3 – Personas y vida cotidiana
+    { pregunta: "¿Cómo se dice 'sí'?", contexto: "Para aceptar una propuesta", respuesta: "Iyeh", fonetica: "(iyéh)", traduccion: "Sí" },
+    { pregunta: "¿Cómo se dice 'no'?", contexto: "Para rechazar una oferta", respuesta: "La", fonetica: "(la)", traduccion: "No" },
+    { pregunta: "¿Cómo se dice 'yo'?", contexto: "Para hablar de ti", respuesta: "Ana", fonetica: "(ána)", traduccion: "Yo" },
+    { pregunta: "¿Cómo se dice 'tú (a un hombre)'?", contexto: "Para dirigirte a un amigo", respuesta: "Nta", fonetica: "(nta)", traduccion: "Tú (a un hombre)" },
+    { pregunta: "¿Cómo se dice 'tú (a una mujer)'?", contexto: "Para dirigirte a una amiga", respuesta: "Nti", fonetica: "(nti)", traduccion: "Tú (a una mujer)" },
+    { pregunta: "¿Cómo se dice 'él'?", contexto: "Para hablar de otro hombre", respuesta: "Huwa", fonetica: "(húa)", traduccion: "Él" },
+    { pregunta: "¿Cómo se dice 'ella'?", contexto: "Para hablar de otra mujer", respuesta: "Hiya", fonetica: "(hía)", traduccion: "Ella" },
+    { pregunta: "¿Cómo se dice 'nosotros o nosotras'?", contexto: "Para hablar en nombre del grupo", respuesta: "Hna", fonetica: "(Hna)", traduccion: "Nosotros o nosotras" },
+    { pregunta: "¿Cómo se dice 'ellos o ellas'?", contexto: "Para hablar de otro grupo", respuesta: "Huma", fonetica: "(húma)", traduccion: "Ellos o ellas" },
+    { pregunta: "¿Cómo se dice 'mi amigo'?", contexto: "Para presentar a un amigo", respuesta: "Sahbi", fonetica: "(sáHbi)", traduccion: "Mi amigo" },
+    { pregunta: "¿Cómo se dice 'mi amiga'?", contexto: "Para presentar a una amiga", respuesta: "Sahbti", fonetica: "(sáHbti)", traduccion: "Mi amiga" },
+    { pregunta: "¿Cómo se dice 'mi hermano'?", contexto: "Para hablar de tu familia", respuesta: "Khuya", fonetica: "(júya)", traduccion: "Mi hermano" },
+    { pregunta: "¿Cómo se dice 'mi hermana'?", contexto: "Para hablar de tu familia", respuesta: "Khti", fonetica: "(jti)", traduccion: "Mi hermana" },
+    { pregunta: "¿Cómo se dice 'casa'?", contexto: "El lugar donde vives", respuesta: "Dar", fonetica: "(dar)", traduccion: "Casa" },
+    { pregunta: "¿Cómo se dice 'habitación'?", contexto: "Para alojarte en un hotel", respuesta: "Bit", fonetica: "(bit)", traduccion: "Habitación" },
+    { pregunta: "¿Cómo se dice 'puerta'?", contexto: "La entrada de casa", respuesta: "Bab", fonetica: "(bab)", traduccion: "Puerta" },
+    { pregunta: "¿Cómo se dice 'llave'?", contexto: "Para abrir la puerta", respuesta: "Mftah", fonetica: "(mftáH)", traduccion: "Llave" },
+    { pregunta: "¿Cómo se dice '¿Cómo te llamas?'?", contexto: "Al conocer a alguien", respuesta: "Shnu smitek?", fonetica: "(shnu smítek)", traduccion: "¿Cómo te llamas?" },
+    { pregunta: "¿Cómo se dice '¿Cómo estás? (a un hombre)'?", contexto: "Pregunta informal con «kif»", respuesta: "Kif dayr?", fonetica: "(kif dáir)", traduccion: "¿Cómo estás? (a un hombre)" },
+    { pregunta: "¿Cómo se dice '¿Cómo estás? (a una mujer)'?", contexto: "Pregunta informal con «kif»", respuesta: "Kif dayra?", fonetica: "(kif dáira)", traduccion: "¿Cómo estás? (a una mujer)" },
+
+    // Lección 4 – En el zoco y el café
+    { pregunta: "¿Cómo se dice 'mercado'?", contexto: "Para buscar los puestos del barrio", respuesta: "Suq", fonetica: "(suk)", traduccion: "Mercado" },
+    { pregunta: "¿Cómo se dice 'tienda'?", contexto: "Un pequeño comercio de barrio", respuesta: "Hanut", fonetica: "(Hanút)", traduccion: "Tienda" },
+    { pregunta: "¿Cómo se dice 'dinero'?", contexto: "Para pagar en efectivo", respuesta: "Flus", fonetica: "(flus)", traduccion: "Dinero" },
+    { pregunta: "¿Cómo se dice 'precio'?", contexto: "Lo que cuesta un producto", respuesta: "Taman", fonetica: "(táman)", traduccion: "Precio" },
+    { pregunta: "¿Cómo se dice 'caro'?", contexto: "Al valorar un precio", respuesta: "Ghali", fonetica: "(gháli)", traduccion: "Caro" },
+    { pregunta: "¿Cómo se dice 'barato'?", contexto: "Cuando algo cuesta poco", respuesta: "Rkhis", fonetica: "(rjís)", traduccion: "Barato" },
+    { pregunta: "¿Cómo se dice 'un poco'?", contexto: "Para indicar una cantidad pequeña", respuesta: "Shwiya", fonetica: "(shuíya)", traduccion: "Un poco" },
+    { pregunta: "¿Cómo se dice 'mucho'?", contexto: "Para intensificar una descripción", respuesta: "Bzaf", fonetica: "(bzaf)", traduccion: "Mucho" },
+    { pregunta: "¿Cómo se dice 'agua'?", contexto: "Una bebida básica", respuesta: "Lma", fonetica: "(lma)", traduccion: "Agua" },
+    { pregunta: "¿Cómo se dice 'pan'?", contexto: "Para acompañar el tajín", respuesta: "Khobz", fonetica: "(jobz)", traduccion: "Pan" },
+    { pregunta: "¿Cómo se dice 'té'?", contexto: "Una bebida que suele llevar hierbabuena", respuesta: "Atay", fonetica: "(atái)", traduccion: "Té" },
+    { pregunta: "¿Cómo se dice 'café'?", contexto: "Al pedir una bebida caliente", respuesta: "Qhwa", fonetica: "(k'hua)", traduccion: "Café" },
+    { pregunta: "¿Cómo se dice 'leche'?", contexto: "Para acompañar el café", respuesta: "Hlib", fonetica: "(Hlib)", traduccion: "Leche" },
+    { pregunta: "¿Cómo se dice 'azúcar'?", contexto: "Para endulzar una bebida", respuesta: "Skkar", fonetica: "(skár)", traduccion: "Azúcar" },
+    { pregunta: "¿Cómo se dice 'quiero esto'?", contexto: "Al señalar un artículo", respuesta: "Bghit hadshi", fonetica: "(bghít hádshi)", traduccion: "Quiero esto" },
+    { pregunta: "¿Cómo se dice 'está muy caro'?", contexto: "Para empezar a regatear", respuesta: "Ghali bzaf", fonetica: "(gháli bzaf)", traduccion: "Está muy caro" },
+    { pregunta: "¿Cómo se dice 'quiero comprar pan'?", contexto: "En la panadería", respuesta: "Bghit nshri lkhobz", fonetica: "(bghít nshri ljobz)", traduccion: "Quiero comprar pan" },
+    { pregunta: "¿Cómo se dice 'dame agua, por favor'?", contexto: "Para pedir una bebida", respuesta: "Atini lma, afak", fonetica: "(atíni lma afák)", traduccion: "Dame agua, por favor" },
+    { pregunta: "¿Cómo se dice 'un té sin azúcar, por favor'?", contexto: "En la terraza de un café", respuesta: "Atay bla skkar, afak", fonetica: "(atái bla skár afák)", traduccion: "Un té sin azúcar, por favor" },
+    { pregunta: "¿Cómo se dice 'la cuenta, por favor'?", contexto: "Al terminar de comer", respuesta: "Lhsab, afak", fonetica: "(lHsáb afák)", traduccion: "La cuenta, por favor" },
+
+    // Lección 5 – Orientarse y pedir ayuda
+    { pregunta: "¿Cómo se dice 'calle'?", contexto: "Al buscar una dirección", respuesta: "Zenqa", fonetica: "(zénka)", traduccion: "Calle" },
+    { pregunta: "¿Cómo se dice 'camino o carretera'?", contexto: "Para indicar una ruta", respuesta: "Triq", fonetica: "(trik)", traduccion: "Camino o carretera" },
+    { pregunta: "¿Cómo se dice 'aquí'?", contexto: "Para señalar tu ubicación", respuesta: "Hnaya", fonetica: "(hnáya)", traduccion: "Aquí" },
+    { pregunta: "¿Cómo se dice 'allí'?", contexto: "Para señalar un lugar alejado", respuesta: "Temma", fonetica: "(témma)", traduccion: "Allí" },
+    { pregunta: "¿Cómo se dice 'cerca'?", contexto: "A poca distancia", respuesta: "Qrib", fonetica: "(krib)", traduccion: "Cerca" },
+    { pregunta: "¿Cómo se dice 'lejos'?", contexto: "A mucha distancia", respuesta: "Baid", fonetica: "(baíd)", traduccion: "Lejos" },
+    { pregunta: "¿Cómo se dice 'todo recto'?", contexto: "Para indicar que hay que seguir de frente", respuesta: "Nishan", fonetica: "(nishán)", traduccion: "Todo recto" },
+    { pregunta: "¿Cómo se dice 'gira a la derecha'?", contexto: "Indicaciones para el taxista", respuesta: "Dur ala limn", fonetica: "(dur ála límen)", traduccion: "Gira a la derecha" },
+    { pregunta: "¿Cómo se dice 'gira a la izquierda'?", contexto: "Indicaciones para el taxista", respuesta: "Dur ala lisar", fonetica: "(dur ála lisár)", traduccion: "Gira a la izquierda" },
+    { pregunta: "¿Cómo se dice 'para aquí, por favor'?", contexto: "Al llegar a tu destino en taxi", respuesta: "Wqef hna, afak", fonetica: "(ukéf hná afák)", traduccion: "Para aquí, por favor" },
+    { pregunta: "¿Cómo se dice '¿Dónde está el mercado?'?", contexto: "Al buscar el zoco", respuesta: "Fin kayn ssuq?", fonetica: "(fin káien ssuk)", traduccion: "¿Dónde está el mercado?" },
+    { pregunta: "¿Cómo se dice '¿Dónde está la estación?'?", contexto: "Para localizar la estación de transporte", respuesta: "Fin kayna lmahatta?", fonetica: "(fin káina lmaHátta)", traduccion: "¿Dónde está la estación?" },
+    { pregunta: "¿Cómo se dice 'quiero ir al aeropuerto'?", contexto: "Al subir a un taxi", respuesta: "Bghit nmshi l lmtar", fonetica: "(bghít nmshi l lmtár)", traduccion: "Quiero ir al aeropuerto" },
+    { pregunta: "¿Cómo se dice '¿Cuánto cuesta una noche?'?", contexto: "En la recepción de un hotel", respuesta: "Bshhal lila?", fonetica: "(bshHál líla)", traduccion: "¿Cuánto cuesta una noche?" },
+    { pregunta: "¿Cómo se dice '¿Tenéis una habitación libre?'?", contexto: "Para preguntar por alojamiento", respuesta: "Andkum shi bit khawi?", fonetica: "(ándkum shi bit jáui)", traduccion: "¿Tenéis una habitación libre?" },
+    { pregunta: "¿Cómo se dice '¿Hablas español? (a un hombre)'?", contexto: "Para buscar un idioma en común", respuesta: "Kathder sbanyoliya?", fonetica: "(katHder sbaniolía)", traduccion: "¿Hablas español? (a un hombre)" },
+    { pregunta: "¿Cómo se dice 'habla despacio, por favor'?", contexto: "Si te cuesta seguir la conversación", respuesta: "Hder b shwiya, afak", fonetica: "(Hder b shuíya afák)", traduccion: "Habla despacio, por favor" },
+    { pregunta: "¿Cómo se dice 'no sé'?", contexto: "Cuando desconoces la respuesta", respuesta: "Ma areftsh", fonetica: "(ma aréftsh)", traduccion: "No sé" },
+    { pregunta: "¿Cómo se dice 'ayúdame, por favor'?", contexto: "Para pedir ayuda a una persona", respuesta: "Aawenni, afak", fonetica: "(aáuenni afák)", traduccion: "Ayúdame, por favor" },
+    { pregunta: "¿Cómo se dice '¿Dónde está la farmacia más cercana?'?", contexto: "Al pedir indicaciones en el barrio", respuesta: "Fin kayna aqreb farmasiya?", fonetica: "(fin káina ákreb farmasía)", traduccion: "¿Dónde está la farmacia más cercana?" },
   ],
 
   test: [
