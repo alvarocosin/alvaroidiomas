@@ -3,7 +3,7 @@
 .fr .game-header { margin-bottom: 1rem; }
 .fr-row { display: flex; flex-wrap: wrap; gap: .55rem; margin: .85rem 0; align-items: center; }
 .fr-row > * { min-width: 0; }
-.fr select, .fr input:not([type=checkbox]) {
+.fr select, .fr input {
   max-width: 100%; padding: 10px; font: inherit; font-size: 16px;
   background: var(--surface); color: var(--text); border: 1px solid #49425e; border-radius: 8px;
 }
@@ -13,11 +13,7 @@
 .fr-stats div { background:var(--surface); padding: .75rem .25rem; text-align:center; border-radius: 10px; }
 .fr-stats strong { color:var(--accent); }
 .notice:not(:empty), .fr-feedback p { color: #c1bbd0; margin: .85rem 0; font-size: .9rem; }
-.fr .lesson { grid-template-columns:auto 1fr; gap: 2px 12px; cursor:pointer; }
-.fr input[type=checkbox] { grid-row: span 2; align-self:center; accent-color:var(--accent); width:18px; height:18px; }
-.fr .lesson:has(:checked) { border-color:var(--accent); }
-.fr .sticky { position:sticky; bottom:0; background:var(--bg); padding: 10px 0; }
-.fr .sticky button { width:100%; }
+.fr .stats .hard { color: #f8cb82; }
 .fr-face {
   display:grid; gap:1rem; width:100%; place-content:center; min-height: 190px;
   padding:1.5rem; border-radius:var(--radius); background:var(--surface);

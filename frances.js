@@ -48,35 +48,8 @@ function save() {
     if (storageBlocked) throw new Error();
     localStorage.setItem(clave, JSON.stringify(p));
   } catch {
-    warning.textContent = 'No se ha podido guardar. Exporta una copia antes de salir.';
-    warning.append(exportButton());
+    warning.textContent = 'No se ha podido guardar. Los cambios se perderán al salir de esta página.';
   }
-}
-function exportButton() {
-  return button('Exportar JSON', () => {
-    const a = node('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(p, null, 2)], {type:'application/json'}));
-    a.download = 'frances-' + new Date().toISOString().slice(0,10) + '.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  });
-}
-function backup() {
-  const file = node('input');
-  file.type = 'file';
-  file.accept = '.json,application/json';
-  file.onchange = async () => {
-    try {
-      const copy = validar(JSON.parse(await file.files[0].text()), DATA);
-      if (!confirm('¿Sustituir el progreso y Mi vocabulario de francés por esta copia?')) return;
-      localStorage.setItem(clave, JSON.stringify(copy));
-      location.reload();
-    } catch {
-      alert('No se pudo importar la copia. Comprueba el JSON y el espacio disponible.');
-    }
-    file.value = '';
-  };
-  return row(exportButton(), button('Importar JSON', () => file.click()));
 }
 
 function voice() {
@@ -132,9 +105,10 @@ function screen(title, back, ...children) {
 }
 const lessons = () => DATA.lecciones.map((name,i) => [i+1, (i+1) + ' · ' + name]);
 const due = c => p.cards[c.id]?.next <= Date.now();
-const difficult = c => ['mal','dificil'].includes(p.cards[c.id]?.rating);
 const learned = c => p.cards[c.id]?.level >= 5;
 const studied = c => !!p.cards[c.id];
+const pendingCard = c => !studied(c) || due(c);
+const localNotice = 'Tu progreso y vocabulario se guardan solo en este navegador.';
 const all = () => [...DATA.flashcards, ...p.personal];
 
 function menu() {
@@ -159,61 +133,68 @@ function menu() {
   }
   main.replaceChildren(row(primary('Repaso de hoy · ' + pending, () => location.href = deckURL + '&modo=hoy'),
     button('Mi vocabulario · ' + p.personal.length, () => vocabulary())), stats,
-    node('p','Una lección se completa al valorar sus 20 tarjetas. Los repasos incluyen Mi vocabulario.','notice'),
-    node('h3','Progreso y vocabulario'),backup());
-}
-function decks() {
-  const direction = select('Dirección', [['fr','Francés → Español'],['es','Español → Francés']]);
-  const order = select('Orden',[['seq','En orden'],['random','Aleatorio']]);
-  const filter = select('Filtro',[['all','Todas'],['new','Nuevas y vencidas'],['due','Repaso de hoy'],['hard','Difíciles y falladas']]);
-  const selected = new Set();
-  const list = node('div');
-  const start = primary('Practicar todo', () => run(DATA.flashcards.filter(c => !selected.size || selected.has(c.lesson))));
-  function run(pool, mode = filter.value) {
-    const match = {all:()=>true, new:c=>!studied(c)||due(c), due, hard:difficult}[mode];
-    const cards = pool.filter(match);
-    if (order.value === 'random') shuffle(cards);
-    study(cards, direction.value, pool);
-  }
-  for (const [id,title] of lessons()) {
-    const cards = DATA.flashcards.filter(c => c.lesson === id);
-    const label = node('label','','lesson');
-    const box = node('input');
-    box.type = 'checkbox';
-    box.onchange = () => {
-      if (box.checked) selected.add(id);
-      else selected.delete(id);
-      start.textContent = selected.size ? 'Practicar selección · ' + selected.size : 'Practicar todo';
-    };
-    label.append(box,node('strong', title),node('small',cards.filter(studied).length + '/' + cards.length + ' estudiadas · ' + cards.filter(due).length + ' repasos'));
-    list.append(label);
-  }
-  screen('Flashcards',null,row(direction,order,filter),row(button('Repaso de hoy · ' + all().filter(due).length,()=>run(all(),'due')),
-    button('Mi vocabulario',()=>run(p.personal))),node('p','Marca una o varias lecciones. Sin selección practicarás todo el curso.','notice'),list);
-  main.append(row(start));
-  main.lastChild.classList.add('sticky');
-  if (params.get('modo')) {
-    const mode = params.get('modo');
-    params.delete('modo');
-    history.replaceState(null,'',deckURL);
-    if (mode === 'hoy') run(all(),'due');
-    if (mode === 'personal') run(p.personal);
-  }
+    node('p',localNotice,'notice'));
 }
 
-function study(cards, front, pool) {
+function statistics(cards) {
+  const counts = {new: 0, wrong: 0, good: 0, learned: 0, hard: 0};
+  const labels = {new: 'nueva', wrong: 'fallada', hard: 'difícil', good: 'acertada', learned: 'aprendida'};
+  for (const c of cards) {
+    const rating = p.cards[c.id]?.rating;
+    if (!rating) counts.new++;
+    else if (rating === 'mal') counts.wrong++;
+    else if (learned(c)) counts.learned++;
+    else if (rating === 'dificil') counts.hard++;
+    else counts.good++;
+  }
+  const stats = node('span','','stats');
+  for (const [key,count] of Object.entries(counts)) {
+    if (key === 'hard' && !count) continue;
+    const plural = key === 'hard' ? 'es' : 's';
+    stats.append(node('span',count + ' ' + labels[key] + (count === 1 ? '' : plural),key));
+  }
+  return stats;
+}
+
+function decks() {
+  const mode = params.get('modo');
+  if (mode) {
+    params.delete('modo');
+    history.replaceState(null,'',deckURL);
+    if (mode === 'hoy') return study(all().filter(due), all());
+    if (mode === 'personal') return study([...p.personal], p.personal);
+  }
+
+  const list = node('div');
+  DATA.lecciones.forEach((title,i) => {
+    const cards = DATA.flashcards.filter(c => c.lesson === i+1);
+    const lesson = button('', () => study(cards.filter(pendingCard),cards), 'lesson');
+    const count = cards.filter(pendingCard).length;
+    const status = count ? count + ' para hoy' : 'Al día';
+    lesson.append(node('span','Lección ' + (i+1) + ' · ' + status,'lesson-label'),
+      node('strong',title),statistics(cards));
+    list.append(lesson);
+  });
+  screen('Flashcards',null,list);
+  speed.remove();
+  audioInfo.remove();
+}
+
+function study(cards, pool) {
   let index = 0;
   const size = cards.length;
   const show = () => {
     if (!cards.length) {
       const next = pool.map(c => p.cards[c.id]?.next).filter(Boolean).sort((a,b)=>a-b)[0];
-      screen(size ? 'Ronda terminada' : 'No hay tarjetas para este filtro', decks,
-        node('p',next ? 'Próximo repaso · ' + new Date(next).toLocaleString('es-ES') : ''),
-        row(primary('Ver lecciones',decks),button('Menú',()=>location.href=menuURL)));
+      const actions = row(primary('Ver lecciones',decks),button('Menú',()=>location.href=menuURL));
+      if (pool.length && pool[0].lesson && pool.every(c => c.lesson === pool[0].lesson)) {
+        actions.prepend(primary('Practicar las ' + pool.length,()=>study([...pool],pool)));
+      }
+      screen(size ? 'Ronda terminada' : '¡Estás al día!', decks,
+        node('p',next ? 'Próximo repaso · ' + new Date(next).toLocaleString('es-ES') : ''),actions);
       return;
     }
     const c = cards[index];
-    const side = front === 'fr' ? 'es' : 'fr';
     const face = button('', flip,'fr-face');
     const controls = row(listen('Palabra',c.fr));
     const details = node('div');
@@ -221,11 +202,11 @@ function study(cards, front, pool) {
     let open = true;
     function flip() {
       open = !open;
-      face.replaceChildren(node('strong',c[front]));
-      face.firstChild.lang = front;
+      face.replaceChildren(node('strong',c.es));
+      face.firstChild.lang = 'es';
       face.setAttribute('aria-expanded', String(open));
-      if (open) face.append(node('span',c[side]),node('small',[c.type,c.gender].filter(Boolean).join(' · ')));
-      if (open) face.querySelector('span').lang = side;
+      if (open) face.append(node('span',c.fr),node('small',[c.type,c.gender].filter(Boolean).join(' · ')));
+      if (open) face.querySelector('span').lang = 'fr';
       face.append(node('small',open ? 'Ocultar traducción' : 'Mostrar traducción'));
       details.hidden = ratings.hidden = !open;
     }
@@ -438,7 +419,7 @@ function vocabulary(edit = null) {
   practice.disabled = !p.personal.length;
   screen('Mi vocabulario',()=>location.href=menuURL, row(practice),form);
   if (edit) main.append(button('Cancelar',()=>vocabulary()));
-  main.append(node('p','La copia incluye el curso, el vocabulario personal y todo el progreso de francés.','notice'),backup());
+  main.append(node('p',localNotice,'notice'));
   for (const c of p.personal) {
     const block = node('article','','dialog-block');
     block.append(node('strong',c.fr),node('p',c.es),node('p',c.example),node('p',c.exampleEs),
