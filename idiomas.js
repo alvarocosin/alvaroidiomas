@@ -6,7 +6,7 @@ const idiomas = {
   },
   frances: {
     nombre: 'Francés', flag: '🇫🇷', color: '#7eb8f7',
-    subtitulo: 'Français', estado: 'Próximamente',
+    subtitulo: 'Français · A1–A2',
   },
   patues: {
     nombre: 'Patués', flag: '🏔️', color: '#6ee7b7',
@@ -30,7 +30,10 @@ function cargarIdioma(iniciarPagina, actividad) {
       location.replace(`menu.html?idioma=${idioma}`);
       return;
     }
-    iniciarPagina();
+    if (idioma === 'frances') {
+      if (!actividad) iniciarPagina();
+      import('./frances.js').then(module => module.iniciar(actividad)).catch(script.onerror);
+    } else iniciarPagina();
   };
   script.onerror = () => {
     document.querySelector('.page').innerHTML =

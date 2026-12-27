@@ -1,0 +1,37 @@
+.fr { --muted: #bbb6cd; overflow-wrap: anywhere; }
+.fr .back-btn { margin: 0 auto 0 0; color: var(--muted); }
+.fr .game-header { margin-bottom: 1rem; }
+.fr-row { display: flex; flex-wrap: wrap; gap: .55rem; margin: .85rem 0; align-items: center; }
+.fr-row > * { min-width: 0; }
+.fr select, .fr input:not([type=checkbox]) {
+  max-width: 100%; padding: 10px; font: inherit; font-size: 16px;
+  background: var(--surface); color: var(--text); border: 1px solid #49425e; border-radius: 8px;
+}
+.fr .btn { padding: .65rem .8rem; white-space: normal; }
+.fr small { display: block; color: var(--muted); font: 13px/1.6 Inter,sans-serif; }
+.fr-stats { display:grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.fr-stats div { background:var(--surface); padding: .75rem .25rem; text-align:center; border-radius: 10px; }
+.fr-stats strong { color:var(--accent); }
+.notice:not(:empty), .fr-feedback p { color: #c1bbd0; margin: .85rem 0; font-size: .9rem; }
+.fr .lesson { grid-template-columns:auto 1fr; gap: 2px 12px; cursor:pointer; }
+.fr input[type=checkbox] { grid-row: span 2; align-self:center; accent-color:var(--accent); width:18px; height:18px; }
+.fr .lesson:has(:checked) { border-color:var(--accent); }
+.fr .sticky { position:sticky; bottom:0; background:var(--bg); padding: 10px 0; }
+.fr .sticky button { width:100%; }
+.fr-face {
+  display:grid; gap:1rem; width:100%; place-content:center; min-height: 190px;
+  padding:1.5rem; border-radius:var(--radius); background:var(--surface);
+  color:var(--text); border:1px solid var(--border); cursor:pointer; font:1.2rem/1.4 Inter,sans-serif;
+  overflow-wrap:anywhere; grid-template-columns: minmax(0,1fr);
+}
+.fr-face strong { font-size:1.45rem; }
+.fr-face span,.fr .listen { color:#b4d7ff; }
+.fr .mal { color:var(--danger); }
+.fr .bien,.fr .facil,.fr .aprendida { color:var(--success); }
+.fr-feedback { margin:1rem 0; }
+.fr .bubble-text .btn { padding:7px; font-size:13px; }
+.fr .bubble-text .fr-row { margin: .4rem 0 0; }
+.fr .b-translation { color:#dccff9; font-size:14px; }
+.fr h3 { margin-top:1.3rem; }
+.fr [hidden] { display:none !important; }
+.fr form input { display:block; width:100%; margin:.25rem 0 .75rem; }
